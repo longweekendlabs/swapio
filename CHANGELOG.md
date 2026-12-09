@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Added
+- A Support section in About: the app stays free, and a Buy me a coffee button opens GitHub Sponsors. After two weeks of days you actually used the app, a small Support heart appears in the footer for a week, at most every three months; "I already did" or "Don't remind me" stops it for good. Nothing is sent anywhere.
+
+### Changed
+- About shows the new round Long Weekend Labs logo, and its text and links are easier to read on the dark theme.
+
 ## [0.6.5] - 2026-11-07
 
 The first public release since 0.5.0. It brings everything from 0.5.1 to 0.6.4: short videos and GIFs in the same queue as photos, choosing several faces in one photo, more natural swaps with crisper eyes, and no line above the eyebrows or around the mouth. Every change is listed by version in [CHANGELOG.md](https://github.com/longweekendlabs/swapio/blob/main/CHANGELOG.md).

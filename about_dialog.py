@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QIcon
+from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import (
     QDialog,
     QFrame,
@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 )
 
 import core
+import lwl_support
 from media_tools import open_web_url
 from version import APP_NAME, COPYRIGHT, GITHUB_URL, ORGANIZATION, VERSION, TAGLINE, WEBSITE_URL
 
@@ -31,8 +32,20 @@ class AboutDialog(QDialog):
         layout.setContentsMargins(28, 26, 28, 22)
         layout.setSpacing(11)
 
+        logo_path = core.base_dir() / "assets" / "brand" / "long-weekend-labs-logo.png"
         icon_path = core.base_dir() / "assets" / "swapio.svg"
-        if icon_path.exists():
+        if logo_path.exists():
+            ratio = self.devicePixelRatioF()
+            pixmap = QPixmap(str(logo_path)).scaled(
+                round(140 * ratio), round(140 * ratio), Qt.KeepAspectRatio, Qt.SmoothTransformation
+            )
+            pixmap.setDevicePixelRatio(ratio)
+            logo = QLabel()
+            logo.setPixmap(pixmap)
+            logo.setToolTip(ORGANIZATION)
+            logo.setAlignment(Qt.AlignCenter)
+            layout.addWidget(logo)
+        elif icon_path.exists():
             logo = QLabel()
             logo.setPixmap(QIcon(str(icon_path)).pixmap(56, 56))
             logo.setAlignment(Qt.AlignCenter)
@@ -73,7 +86,7 @@ class AboutDialog(QDialog):
             (GITHUB_URL, 'GitHub'),
             (GITHUB_URL+'/issues', 'Feedback'),
         ):
-            link = QLabel(f'<a href="{url}">{title}</a>')
+            link = QLabel(f'<a href="{url}" style="color:#ff7a5c">{title}</a>')
             link.setAlignment(Qt.AlignCenter)
             link.setTextInteractionFlags(Qt.TextBrowserInteraction)
             link.linkActivated.connect(self._open_link)
@@ -96,6 +109,8 @@ class AboutDialog(QDialog):
         made.setObjectName("madeWithLove")
         made.setAlignment(Qt.AlignCenter)
         layout.addWidget(made)
+
+        layout.addWidget(lwl_support.SupportBox(self))
 
         buttons = QHBoxLayout()
         buttons.addStretch(1)

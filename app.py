@@ -15,7 +15,7 @@ import numpy as np
 import core
 import video_core as video
 import gif_core as gif
-from media_tools import native_process_environment
+from media_tools import native_process_environment, open_web_url
 
 # Load the inference library before Qt installs its Python import feature hook.
 # Legacy InsightFace imports augmentation/schema modules that otherwise spend
@@ -60,6 +60,7 @@ from PySide6.QtWidgets import (
 )
 
 from about_dialog import AboutDialog
+import lwl_support
 from model_setup_dialog import ModelSetupDialog
 from settings_dialog import SettingsDialog
 from version import APP_NAME, GITHUB_URL, VERSION, TAGLINE
@@ -697,6 +698,9 @@ class MainWindow(QMainWindow):
         root.addWidget(self.log, stretch=0)
         footer = QHBoxLayout()
         footer.addStretch(1)
+        lwl_support.configure(APP_NAME, ACCENT, open_url=open_web_url)
+        self.support_heart = lwl_support.SupportHeart(self._show_about, self)
+        footer.addWidget(self.support_heart)
         credit = QLabel(f'v{VERSION} · Made with <span style="color:{ACCENT}">♥</span> by Long Weekend Labs')
         credit.setObjectName('madeWithLove')
         credit.setTextFormat(Qt.RichText)
@@ -1895,11 +1899,11 @@ class MainWindow(QMainWindow):
             #pageSub {{ color:{MUTED}; font-size:12px; }}
             #versionBadge {{ color:{ACCENT}; border:1px solid #694435; border-radius:9px;
                              padding:2px 7px; font-size:10px; font-weight:700; }}
-            #madeWithLove {{ color:{MUTED}; font-size:10px; }}
+            #madeWithLove {{ color:{LABEL}; font-size:11px; }}
             #aboutName {{ color:{ACCENT}; font-size:24px; font-weight:800; }}
             #aboutVersion {{ color:{LABEL}; font-size:12px; font-weight:600; }}
-            #aboutDescription {{ color:{MUTED}; font-size:12px; }}
-            #aboutFinePrint {{ color:{MUTED}; font-size:10px; }}
+            #aboutDescription {{ color:{LABEL}; font-size:12px; }}
+            #aboutFinePrint {{ color:{LABEL}; font-size:11px; }}
             #modelWarning {{ color:#f4b183; background:#2b211d; border:1px solid #694435;
                              border-radius:7px; padding:9px; font-size:11px; }}
             #aboutDivider {{ color:{BORDER}; background:{BORDER}; max-height:1px; }}
